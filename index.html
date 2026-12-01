@@ -6,6 +6,12 @@
 <meta name="theme-color" content="#f6eedd">
 <title>المسائل</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="المسائل">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:title" content="المسائل — تطبيق للاستفتاء والأحكام الشرعية">
 <meta property="og:description" content="نص المسألة الحرفي على رأي السيد السيستاني والسيد الخامنئي">
 <meta property="og:image" content="thumb.jpg">
@@ -142,9 +148,10 @@ header{text-align:center;padding:28px 0 8px}
 /* ===== الإعداد ===== */
 // رابط السيرفر يُضبط في config.js (window.FIQH_CONFIG.apiBase). إذا فارغ يعمل وضع العرض
 /* ===== التحديث بدون إعادة تثبيت (داخل تطبيق الموبايل) ===== ALMASAIL_APP */
-const APP_VER = 202612012032, DATA_VER = 202612012032;
+const APP_VER = 202612012049, DATA_VER = 202612012032;
 const UPDATE_BASE = ((window.FIQH_CONFIG && window.FIQH_CONFIG.updateBase) || "").replace(/\/?$/, "/");
 const IS_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+if (!IS_APP && "serviceWorker" in navigator && location.protocol === "https:") { try { navigator.serviceWorker.register("sw.js"); } catch(e){} }
 try { const A = IS_APP && window.Capacitor.Plugins.App; if (A && A.addListener) A.addListener("backButton", () => { if (state.view !== "home") { state.view = "home"; render(); } else A.exitApp(); }); } catch(e){}
 (function swapToNewerUi(){
   let v = 0, h = null;

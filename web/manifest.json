@@ -1,0 +1,16 @@
+{
+  "name": "المسائل",
+  "short_name": "المسائل",
+  "description": "نص المسألة الحرفي على رأي السيد السيستاني والسيد الخامنئي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6eedd",
+  "theme_color": "#f6eedd",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

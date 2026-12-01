@@ -29,6 +29,8 @@ main{max-width:560px;margin:0 auto;padding:20px 18px 40px;text-align:center}
 img.cover{width:100%;border-radius:12px;box-shadow:0 6px 24px rgb(80 60 20/.15)}
 h1{color:var(--lapis);font-size:30px;margin:22px 0 4px}p{margin:6px 0}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px auto 10px;max-width:340px;min-height:58px;border-radius:12px;background:var(--lapis);color:#fff;text-decoration:none;font-weight:700;font-size:19px;border:1.5px solid var(--copper)}
+.btn.alt{background:transparent;color:var(--lapis)}
+hr{border:0;border-top:1px solid #d9c9a6;margin:28px 0}
 .small{font-size:14px;color:var(--muted)}ol{text-align:right;font-size:15px;color:var(--muted);padding-inline-start:22px}
 </style>
 </head>
@@ -38,6 +40,7 @@ h1{color:var(--lapis);font-size:30px;margin:22px 0 4px}p{margin:6px 0}
 <h1>المسائل</h1>
 <p>نص المسألة الحرفي على رأي السيد السيستاني (دام ظلّه) والسيد الخامنئي (قدّس سرّه).</p>
 <p class="small">أكثر من 8700 مسألة · يعمل بدون إنترنت · مشاركة على واتساب</p>
+<section id="android">
 <a class="btn" href="almasail.apk" download>⬇ تنزيل التطبيق لأندرويد</a>
 <p class="small">الحجم حوالي 26 ميغا</p>
 <ol>
@@ -46,6 +49,20 @@ h1{color:var(--lapis);font-size:30px;margin:22px 0 4px}p{margin:6px 0}
 <li>اضغط «تثبيت». إن ظهر تنبيه Play Protect اختر «تثبيت على أي حال» (التطبيق ليس على المتجر بعد).</li>
 </ol>
 <p class="small">التحديثات تصل تلقائياً داخل التطبيق.</p>
+</section>
+<hr>
+<section id="iphone">
+<a class="btn alt" href="../web/"> للآيفون: افتح التطبيق</a>
+<ol>
+<li>افتح هذه الصفحة من متصفح <b>Safari</b> واضغط «للآيفون: افتح التطبيق».</li>
+<li>اضغط زر المشاركة <b>⬆︎</b> أسفل الشاشة.</li>
+<li>اختر «<b>إضافة إلى الشاشة الرئيسية</b>» ثم «إضافة».</li>
+</ol>
+<p class="small">يظهر بعدها رمز «المسائل» على شاشة الآيفون ويفتح كالتطبيق، ويعمل بدون إنترنت بعد أول فتح.</p>
+</section>
+<script>
+if (/iPhone|iPad|iPod/.test(navigator.userAgent)) { const m=document.querySelector("main"), i=document.getElementById("iphone"), a=document.getElementById("android"); i.querySelector(".btn").classList.remove("alt"); a.querySelector(".btn").classList.add("alt"); m.insertBefore(i, a); }
+</script>
 </main>
 </body>
 </html>

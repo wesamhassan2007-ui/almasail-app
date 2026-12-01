@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6eedd">
+<title>المسائل</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="المسائل">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="المسائل — تطبيق للاستفتاء والأحكام الشرعية">
+<meta property="og:description" content="نص المسألة الحرفي على رأي السيد السيستاني والسيد الخامنئي">
+<meta property="og:image" content="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ، وقور، كمخطوطة نفيسة في يد حديثة
+   IDEA: صفحة من رسالة عملية مذهّبة الإطار، والجواب متن المسألة نفسه
+   PICTURE: بطاقة المتن بإطار مزخرف وشمسة لازوردية في رأسها
+   COLOUR/TYPE: عاجي، لازوردي، نحاسي | أميري للمتن، IBM Plex Arabic للواجهة
+   LAYOUT: عمود واحد بعرض الهاتف، يتّسع بهدوء على الويب */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f6eedd,#121826);--paper:light-dark(#fbf5e8,#1a2234);
+ --ink:light-dark(#1d2433,#efe6d2);--muted:light-dark(#6b6352,#a99f8a);
+ --lapis:light-dark(#1f3f7a,#7fa2e0);--lapis-solid:#1f3f7a;--copper:light-dark(#a8742f,#d3a35e);
+ --line:light-dark(#dcc9a3,#3a4560);--warn:light-dark(#8a4b14,#e6ad6a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;min-height:100vh;padding:16px max(4vw,16px) 40px;position:relative}
+.corner{position:absolute;top:0;width:96px;height:96px;color:var(--lapis);opacity:.9;pointer-events:none}
+.exitbtn{position:absolute;top:104px;left:14px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--lapis);background:transparent;color:var(--lapis);font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;z-index:5}
+.corner.r{right:0}.corner.l{left:0;transform:scaleX(-1)}
+header{text-align:center;padding:28px 0 8px}
+.brand{font-weight:700;font-size:clamp(40px,11vw,52px);line-height:1.05;color:var(--lapis);margin:0}
+.tag{color:var(--copper);margin:6px 0 0;font-size:15px}
+.rule{display:flex;align-items:center;gap:8px;margin:16px auto;max-width:300px;color:var(--copper)}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:currentColor;opacity:.6}
+.top{display:flex;align-items:center;justify-content:space-between;padding-top:10px}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--lapis);display:grid;place-items:center}
+.top .mini{font-weight:700;color:var(--lapis);font-size:22px}
+.search{display:flex;gap:10px;align-items:center;margin-top:8px}
+.field{flex:1;display:flex;align-items:center;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:0 18px;box-shadow:0 3px 10px rgb(80 60 20/.08)}
+.field input{flex:1;border:0;background:none;height:54px;font-size:16px;outline:none}
+.field button{border:0;background:none;color:var(--copper);width:40px;height:44px}
+.mic{width:56px;height:56px;border-radius:50%;border:0;background:var(--lapis-solid);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 4px 12px rgb(31 63 122/.3)}
+.mic.on{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgb(31 63 122/.12)}}
+.label{text-align:center;color:var(--muted);font-size:14px;margin:22px 0 8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:4px;max-width:420px;margin:0 auto}
+.seg button{border:0;background:none;border-radius:999px;height:48px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--lapis-solid);color:#fff}
+.hint{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
+.recent{margin-top:26px}
+.recent h3{font-size:14px;color:var(--muted);font-weight:500;margin:0 0 8px}
+.chip{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px;min-height:44px}
+.q{font-size:clamp(20px,5.5vw,24px);font-weight:700;text-align:center;line-height:1.5;margin:6px 0 0;text-wrap:balance}
+.who{text-align:center;color:var(--copper);font-size:14px;margin-top:6px}
+.card{position:relative;margin-top:40px;background:var(--paper);border:1.5px solid var(--lapis);border-radius:6px;padding:46px 22px 18px;outline:1px solid var(--line);outline-offset:-8px}
+.card .seal{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:60px;height:60px;color:var(--lapis-solid)}
+.card h2{font-size:15px;color:var(--lapis);text-align:center;margin:0 0 12px;font-weight:500}
+.matn{font-family:Amiri,serif;font-size:21px;line-height:1.95;margin:0;white-space:pre-wrap}
+.matn .qq{display:block;color:var(--muted);font-size:18px;margin-bottom:8px}
+.cite{display:flex;gap:8px;align-items:center;justify-content:center;border-top:1px solid var(--line);margin-top:16px;padding-top:12px;color:var(--lapis);font-size:14px;text-align:center}
+.explain{margin-top:16px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+.explain summary{list-style:none;display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;min-height:44px}
+.explain summary::-webkit-details-marker{display:none}
+.pill{background:var(--lapis-solid);color:#fff;border-radius:8px;padding:6px 16px;font-weight:500;flex:none}
+.explain small{color:var(--muted);font-size:13px;line-height:1.5}
+.explain p{margin:0;padding:0 16px 14px;border-top:1px dashed var(--line);padding-top:12px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:10px;border:1.5px solid var(--copper);background:var(--lapis-solid);color:#fff;font-weight:500;text-decoration:none;padding:0 12px}
+.btn.ghost{background:none;color:var(--lapis);border-color:var(--line)}
+.notice{font-size:13px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.6}
+.banner{margin-top:24px;border:1.5px solid var(--copper);border-radius:8px;padding:14px 16px;background:var(--paper)}
+.banner b{color:var(--warn)}
+.rel{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.rel .matn{font-size:18px}
+.rel .cite{justify-content:flex-start;margin-top:10px;padding-top:8px}
+.row-act{display:flex;gap:16px;margin-top:8px;font-size:14px}
+.row-act a{display:inline-flex;align-items:center;gap:6px;color:var(--lapis);text-decoration:none;min-height:40px}
+.clar textarea{width:100%;min-height:90px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);padding:12px;font-size:16px;margin-top:10px}
+.sheet-bg{position:fixed;inset:0;background:rgb(10 14 24/.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet-bg.open{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:20px max(4vw,16px) 28px;max-height:85vh;overflow:auto}
+.sheet h3{margin:0 0 4px;color:var(--lapis)}
+.sch{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:12px 0;text-decoration:none;color:inherit;min-height:56px}
+.sch span:last-child{color:var(--copper);font-size:14px;flex:none}
+.demo{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
+.demo-states{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.demo-states button{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;font-size:13px;min-height:36px}
+.loading{text-align:center;color:var(--muted);margin-top:40px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:10}
+.toast.show{opacity:1}
+.splash{position:fixed;inset:0;z-index:20;background:#f6e9d3;display:grid;place-items:center;transition:opacity .5s;cursor:pointer}
+.splash img{width:100%;height:100%;object-fit:cover}
+.splash.hide{opacity:0;pointer-events:none}
+@media(max-aspect-ratio:1/1){.splash img{object-fit:contain}}
+@media(prefers-reduced-motion:reduce){.mic.on{animation:none}.splash{transition:none}}
+@media(min-width:900px){.app{padding-top:40px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="star" viewBox="-50 -50 100 100">
+   <g fill="none" stroke="currentColor" stroke-width="2.2">
+    <rect x="-30" y="-30" width="60" height="60"/><rect x="-30" y="-30" width="60" height="60" transform="rotate(45)"/>
+    <circle r="14"/><circle r="5" fill="currentColor"/>
+   </g>
+  </symbol>
+  <symbol id="seal" viewBox="-50 -50 100 100">
+   <path d="M0-46 13-32 32-32 32-13 46 0 32 13 32 32 13 32 0 46-13 32-32 32-32 13-46 0-32-13-32-32-13-32Z" fill="currentColor"/>
+   <g stroke="#e9c98a" stroke-width="2.4" fill="none" stroke-linecap="round">
+    <path d="M0-22V20M-12 20H12M-20-12H20"/><path d="M-20-12-27 4H-13Z M20-12 13 4H27Z" stroke-linejoin="round"/>
+   </g>
+  </symbol>
+  <symbol id="corner" viewBox="0 0 100 100">
+   <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M100 4H40Q22 4 14 14 4 24 4 40V100"/><path d="M100 10H44Q28 10 20 20 10 30 10 44V100"/>
+    <path d="M92 10Q70 30 52 22 40 16 30 30 18 44 26 60 30 74 10 92"/>
+    <circle cx="36" cy="36" r="9"/><circle cx="36" cy="36" r="3" fill="currentColor"/>
+    <path d="M60 10Q58 26 46 30M10 60Q26 58 30 46" stroke-width="1.2"/>
+   </g>
+   <g fill="#c9954a"><circle cx="52" cy="22" r="2.4"/><circle cx="22" cy="52" r="2.4"/></g>
+  </symbol>
+ </defs>
+</svg>
+
+<div class="splash" id="splash" aria-label="المسائل — تطبيق للاستفتاء والأحكام الشرعية"><img src="splash.jpg" alt="المسائل — تطبيق للاستفتاء والأحكام الشرعية"></div>
+<div class="app" id="app"></div>
+<script src="config.js"></script>
+
+<div class="sheet-bg" id="sheetBg" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+ <div class="sheet" id="sheet"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ===== الإعداد ===== */
+// رابط السيرفر يُضبط في config.js (window.FIQH_CONFIG.apiBase). إذا فارغ يعمل وضع العرض
+/* ===== التحديث بدون إعادة تثبيت (داخل تطبيق الموبايل) ===== ALMASAIL_APP */
+const APP_VER = 202612012049, DATA_VER = 202612012032;
+const UPDATE_BASE = ((window.FIQH_CONFIG && window.FIQH_CONFIG.updateBase) || "").replace(/\/?$/, "/");
+const IS_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+if (!IS_APP && "serviceWorker" in navigator && location.protocol === "https:") { try { navigator.serviceWorker.register("sw.js"); } catch(e){} }
+try { const A = IS_APP && window.Capacitor.Plugins.App; if (A && A.addListener) A.addListener("backButton", () => { if (state.view !== "home") { state.view = "home"; render(); } else A.exitApp(); }); } catch(e){}
+(function swapToNewerUi(){
+  let v = 0, h = null;
+  try{ v = +localStorage.getItem("alm_app_ver") || 0; h = localStorage.getItem("alm_app_html"); }catch{}
+  if (IS_APP && h && v > APP_VER){
+    setTimeout(() => { document.open(); document.write(h); document.close(); }, 0);
+    throw new Error("almasail: switching to updated UI " + v);
+  }
+})();
+const API_BASE = ((window.FIQH_CONFIG && window.FIQH_CONFIG.apiBase) || "").replace(/\/$/, "");
+const MARAJI = {
+  sistani: {short: "السيد السيستاني", full: "السيد علي الحسيني السيستاني (دام ظلّه)"},
+  khamenei: {short: "السيد الخامنئي", full: "السيد علي الحسيني الخامنئي (قدّس سرّه)"}
+};
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d }catch{ return d } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch{} }
+};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const state = { marja: store.get("marja", "sistani"), recent: store.get("recent", []), view: "home", query: "", answer: null };
+const $app = document.getElementById("app");
+
+/* ===== وضع العرض: نصوص شكلية فقط، ليست أحكاماً ===== */
+const PH = "هنا يظهر نص المسألة الحرفي كما ورد في الرسالة العملية أو الاستفتاء الرسمي، دون أي تعديل.";
+function demoAnswer(query, marja, kind){
+  const m = (n, ch) => ({id: marja+":demo:"+n, number: String(n), book: marja==="sistani" ? "منهاج الصالحين" : "أجوبة الاستفتاءات",
+    chapter: ch, text: PH, question: marja==="khamenei" ? "نص السؤال كما ورد في الاستفتاء." : null,
+    citation: (marja==="sistani" ? "منهاج الصالحين" : "أجوبة الاستفتاءات") + "، " + ch + "، مسألة " + n});
+  const base = {marja, marja_name: MARAJI[marja].full, query, office: {name: "مكتب "+MARAJI[marja].short, url: marja==="sistani" ? "https://www.sistani.org/arabic/" : "https://www.leader.ir/ar"},
+    scholars: [{id:"s1", name:"العالم الأول (مثال)"}, {id:"s2", name:"العالم الثاني (مثال)"}],
+    notice: "المعتمد هو نص المسألة كما ورد عن المرجع. التوضيح مولَّد آلياً ولا يُعدّ فتوى."};
+  if (kind === "related") return {...base, kind, primary: null, related: [m(101,"فصل مثال"), m(102,"فصل مثال")]};
+  if (kind === "clar") return {...base, kind: "needs_clarification", clarifying_question: "هنا يظهر سؤال توضيحي قصير إذا كان الحكم يختلف بتفصيل لم يُذكر."};
+  return {...base, kind: "direct", primary: m(100, "فصل مثال"), related: [],
+    summary: "هنا يظهر توضيح مختصر بلغة بسيطة، ويُعرض فقط إذا اجتاز التحقق.", share_url: "https://wa.me/?text=" + encodeURIComponent(PH)};
+}
+
+/* ===== البحث داخل التطبيق (بدون إنترنت وبدون ذكاء اصطناعي) =====
+   يقرأ masail.json ويبحث بـ BM25 بعد تطبيع العربي. النص المعروض هو الأصل دائماً. */
+const LOCAL = {ready: false, failed: false, books: [], items: [], idx: {}};
+const AR_DIAC = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+const AR_MAP = {"أ":"ا","إ":"ا","آ":"ا","ٱ":"ا","ى":"ي","ئ":"ي","ؤ":"و","ة":"ه","ک":"ك","ی":"ي",
+  "٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9",
+  "۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9"};
+const STOP = new Set("في من على الى عن ما ماذا هل او و ان اذا هو هي ذلك هذا هذه التي الذي مع كان قد لا به بها له لها كل عند ثم حكم شو يعني بدي اسال سؤال لو انا شلون كيف ليش".split(" "));
+const normAr = t => String(t||"").replace(AR_DIAC,"").replace(/[أإآٱىئؤةکی٠-٩۰-۹]/g, c => AR_MAP[c]).replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim().toLowerCase();
+function stem(w){ for (const p of ["وال","بال","كال","فال","لل","ال"]) if (w.startsWith(p) && w.length-p.length >= 3) return w.slice(p.length); return w; }
+const toks = t => normAr(t).split(" ").filter(w => w && !STOP.has(w)).map(stem).filter(w => w.length >= 2 && !STOP.has(w));
+
+function buildIndex(marja){
+  const docs = LOCAL.items.filter(m => m.m === marja);
+  const tf = [], len = [], df = new Map();
+  for (const m of docs){
+    const ws = toks(m.c + " " + (m.q||"") + " " + m.t);
+    const c = new Map(); for (const w of ws) c.set(w, (c.get(w)||0)+1);
+    tf.push(c); len.push(ws.length); for (const w of c.keys()) df.set(w, (df.get(w)||0)+1);
+  }
+  const N = docs.length, avg = len.reduce((a,b)=>a+b,0)/Math.max(1,N), idf = new Map();
+  for (const [w,f] of df) idf.set(w, Math.log(1 + (N - f + 0.5)/(f + 0.5)));
+  return {docs, tf, len, avg, idf};
+}
+/* ===== فهم العامية: كلمات الناس ← كلمات الكتب =====
+   كل سطر: كلمات عامية، ثم "=" ثم كلمات الرسالة العملية التي تقابلها. */
+const COLLOQ_SRC = `
+الاولى الأولى اول = واحده
+الثانيه الثانية تانيه ثانيه = اثنتين
+الثالثه الثالثة تالته ثالثه = ثلاث
+الرابعه الرابعة رابعه = اربع
+الخامسه الخامسة خامسه = خمس
+السادسه السادسة = ست
+السابعه السابعة = سبع
+صليت بصلي صلّيت صلي عم صلي = صلاه
+صمت صايم صايمه بصوم صيام صومي = صوم صائم
+فطرت افطرت مفطر فطرني = افطار مفطر
+سافرت بسافر مسافر مسافره سفره سفرتي = سفر مسافر
+شكيت شاكك شاكه ناسي متردد مش متاكد ما بعرف مابعرف بشك = شك
+نسيت نسيان نسي = نسي سهو
+غلطت غلطه غلط = سهو خطا
+توضيت توضأت بتوضى وضو وضوي = وضوء
+تحممت اتحممت تغسلت دوش اغتسلت = غسل
+الدوره دوره عادتي العاده الشهريه = حيض
+وسخ متنجس تنجس نجاسه = نجس نجاسه
+تياب ثياب اواعي اواعيي لبسي تيابي = ثوب لباس
+تواليت الحمام حمام = تخلي خلاء
+مي ميّ ميه مويه المي = ماء
+بنك البنك بنوك = بنك مصرف
+فايده فوائد فايض = فائده ربا
+دخان دخنت سيجاره سجاير ارجيله نرجيله اركيله = تدخين دخان
+اغاني اغنيه غنا مزيكا موسيقه = غناء موسيقى
+مرتي مره مرا زوجتي = زوجه
+جوزي زوجي = زوج
+صبيه بنت = امراه
+مصاري مصريات فلوس راتب معاش = مال
+خمسي خمسات = خمس
+زكا = زكاه
+طفت بطوف طوفت = طواف
+سعيت = سعي
+خطيبتي خطيبي خطبه خطوبه مخطوبه = خطبه
+كتب كتاب عقد قران = عقد نكاح
+طلقت مطلقه طلقني = طلاق
+اكلت باكل ماكل = اكل
+شربت بشرب = شرب
+كحول بيره ويسكي مشروب = خمر مسكر
+جاج دجاج فراخ = لحم ذبيحه
+دبح دبحت دبيحه = ذبح ذبيحه
+سيلفي تصوير صوري = تصوير
+دقن دقني لحيتي حلقت = لحيه حلق
+تاتو تاتو = وشم
+ريحه برفان = عطر طيب
+ركعتين ركعات = ركعه
+سجدت = سجود سجده
+قريت قرايه = قراءه
+فايتني فايت قضيت = قضاء فائته
+نذرت = نذر
+حلفت = يمين حلف
+استلفت سلفه ديون = دين قرض
+استاجرت اجار = اجاره
+شريت اشتريت بعت = بيع شراء
+ورثه ورث = ارث ميراث
+مات موت جنازه = ميت دفن
+شده ورق كوتشينه = لعب قمار
+طاوله زهر = نرد
+`;
+const COLLOQ_STOP = new Set(("شو ايش شلون ليش لشو هيك هلق هلا هلأ بدي بدو بدها بدنا فيني فيي فيه عم رح راح عشان مشان لانو كتير شي شغله يا هيدا هيدي هاي هالشي اللي يلي مش مو ماني صار صارت يصير بيصير لازم " +
+  "اعرف بعرف عارف عارفه كنت كان كانت انا انت انتي هو هي احنا نحن اجا اجت اجتني اجاني اجاه كم قديش اديش وقت هلق قبل بعد يوم امبارح اليوم بكرا عملت بعمل سويت بسوي مرق مرقت كل كلو شوي حدا حد واحد وحده " +
+  "حرام حلال يجوز جايز يصح صحيح واجب مسموح ممنوع ممكن بقدر بيصح بيجوز").split(" ").map(normAr));
+const COLLOQ = new Map();
+for (const line of COLLOQ_SRC.trim().split("\n")){
+  const [l, r] = line.split("="); if (!r) continue;
+  const to = toks(r);
+  for (const w of l.trim().split(/\s+/)){ const k = stem(normAr(w)); if (k) COLLOQ.set(k, [...new Set([...(COLLOQ.get(k)||[]), ...to])]); }
+}
+const COLLOQ_PHRASES = [["ما بعرف", "شك"], ["مش متاكد", "شك"], ["كتب الكتاب", "عقد نكاح"], ["عقد القران", "عقد نكاح"]];
+
+function search(query, marja, k){
+  const ix = LOCAL.idx[marja] || (LOCAL.idx[marja] = buildIndex(marja));
+  let qn = normAr(query);
+  for (const [p, r] of COLLOQ_PHRASES) if (qn.includes(normAr(p))) qn = qn.replace(normAr(p), " " + r + " ");
+  // كل كلمة في السؤال تصير «مجموعة»: الكلمة نفسها + مقابلها في الكتب + صيغتها بلا حرف ملتصق
+  const groups = [];
+  for (const raw of qn.split(" ")){
+    if (!raw || COLLOQ_STOP.has(raw) || STOP.has(raw)) continue;
+    if (/^[وف]/.test(raw) && (COLLOQ_STOP.has(raw.slice(1)) || STOP.has(raw.slice(1)))) continue;
+    const w = stem(raw); if (w.length < 2 || STOP.has(w)) continue;
+    const alts = new Set([w, ...(COLLOQ.get(w) || [])]);
+    const b = stem(w.slice(1));
+    if (/^[وبفكل]/.test(w) && b.length >= 3) { alts.add(b); for (const x of COLLOQ.get(b) || []) alts.add(x); }
+    for (const suf of ["يت", "ت", "نا", "وا", "ي", "ه", "ني"]) if (w.endsWith(suf) && w.length - suf.length >= 3) {
+      const c = w.slice(0, -suf.length); if (COLLOQ.has(c)) for (const x of COLLOQ.get(c)) alts.add(x); }
+    const known = [...alts].filter(x => ix.idf.has(x));
+    if (known.length) groups.push(known);
+  }
+  if (!groups.length) return [];
+  // أدقّ مجموعة (أندر كلماتها في كتب المرجع) يجب أن تكون في النتيجة
+  const rarity = g => Math.min(...g.map(x => ix.idf.get(x)));
+  const key = groups.slice().sort((a, b) => rarity(b) - rarity(a))[0];
+  const need = Math.ceil(groups.length / 2);
+  const out = [];
+  for (let i = 0; i < ix.docs.length; i++){
+    const tf = ix.tf[i];
+    if (!key.some(x => tf.has(x))) continue;
+    let s = 0, hit = 0;
+    for (const g of groups){
+      let best = 0;
+      for (const w of g){ const f = tf.get(w); if (!f) continue;
+        best = Math.max(best, ix.idf.get(w) * f * 2.5 / (f + 1.5 * (0.25 + 0.75 * ix.len[i] / ix.avg))); }
+      if (best) { hit++; s += best; }
+    }
+    if (hit >= need) out.push([s * (0.6 + 0.4 * hit / groups.length), ix.docs[i]]);
+  }
+  return out.sort((a,b) => b[0]-a[0]).slice(0, k).map(x => x[1]);
+}
+function toMasala(m){
+  const book = LOCAL.books[m.b], kh = m.m === "khamenei";
+  return {id: m.i, number: m.n, book, chapter: m.c, text: m.t, question: m.q || null, source_url: m.u,
+    citation: MARAJI[m.m].full + " — " + book + (m.c ? "، " + m.c : "") + (m.n ? (kh ? "، س" : "، مسألة ") + m.n : "")};
+}
+async function loadLocal(){
+  try{
+    let r = null;
+    try{ if ((+localStorage.getItem("alm_data_ver") || 0) > DATA_VER) r = await (await caches.open("almasail")).match("masail.json"); }catch{}
+    if (!r) r = await fetch("masail.json");
+    if (!r.ok) throw 0;
+    const d = await r.json(); LOCAL.books = d.books; LOCAL.items = d.items; LOCAL.ready = true;
+  }catch{ LOCAL.failed = true; }
+  if (state.view === "home") render();
+}
+function localAnswer(query, marja){
+  const base = {marja, marja_name: MARAJI[marja].full, query,
+    office: {name: "مكتب " + MARAJI[marja].short, url: marja === "sistani" ? "https://www.sistani.org/arabic/" : "https://www.leader.ir/ar"},
+    scholars: SCHOLARS, notice: "النصوص منقولة حرفياً من الموقع الرسمي للمرجع. البحث نصي، فاقرأ المسألة واختر ما يطابق حالتك، وفي الحالات الخاصة اسأل عالماً."};
+  const num = normAr(query).match(/^(?:ال)?(?:مساله|سوال|س|م)?\s*(\d{1,4})$/);
+  if (num){
+    const hits = LOCAL.items.filter(m => m.m === marja && m.n === num[1]).map(toMasala);
+    if (hits.length === 1) return {...base, kind: "direct", primary: hits[0], related: [], share_url: shareUrl(hits[0])};
+    if (hits.length) return {...base, kind: "bynumber", related: hits};
+  }
+  const res = search(query, marja, 6).map(toMasala);
+  return {...base, kind: res.length ? "search" : "none", related: res};
+}
+const SCHOLARS = []; // أضيفوا العلماء هنا: {id:"s1", name:"...", phone:"+961..."}
+function shareUrl(m){
+  const body = (m.question ? "س: " + m.question + "\nج: " : "") + m.text;
+  return "https://wa.me/?text=" + encodeURIComponent(body + "\n\n📖 " + m.citation + (m.source_url ? "\n" + m.source_url : "") + "\n— عبر تطبيق المسائل");
+}
+
+/* ===== الاتصال بالسيرفر ===== */
+async function ask(query, kind){
+  if (!API_BASE && kind) return demoAnswer(query, state.marja, kind);
+  if (!API_BASE){
+    if (!LOCAL.ready && !LOCAL.failed) await loadLocal();
+    return LOCAL.ready ? localAnswer(query, state.marja) : demoAnswer(query, state.marja, "related");
+  }
+  const r = await fetch(API_BASE + "/ask", {method: "POST", headers: {"content-type": "application/json"},
+    body: JSON.stringify({query, marja: state.marja})});
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+async function scholarLink(id){
+  const sc = SCHOLARS.find(x => x.id === id);
+  if (!API_BASE) return "https://wa.me/" + (sc && sc.phone ? sc.phone.replace(/\D/g,"") : "") + "?text=" + encodeURIComponent("السلام عليكم شيخنا،\nاستفتاء على رأي " + MARAJI[state.marja].full + ":\n\n" + state.query);
+  const r = await fetch(API_BASE + "/ask-scholar", {method: "POST", headers: {"content-type": "application/json"},
+    body: JSON.stringify({query: state.query, marja: state.marja, scholar_id: id})});
+  return (await r.json()).whatsapp_url;
+}
+
+/* ===== الأيقونات ===== */
+const I = {
+  mic: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>',
+  search: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
+  back: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  book: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>',
+  wa: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z" fill="currentColor" stroke="none"/></svg>',
+  person: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>'
+};
+const corners = '<svg class="corner r"><use href="#corner"/></svg><svg class="corner l"><use href="#corner"/></svg>';
+
+/* ===== الشاشات ===== */
+function exitApp(){ const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App; if (A && A.exitApp) A.exitApp(); else window.close(); }
+function home(){
+  return corners + (IS_APP ? '<button class="exitbtn" aria-label="إغلاق" onclick="exitApp()">✕</button>' : '') + `
+  <header>
+    <svg width="54" height="54" style="color:var(--lapis)"><use href="#star"/></svg>
+    <h1 class="brand">المسائل</h1>
+    <p class="tag">تطبيق للاستفتاء والأحكام الشرعية</p>
+  </header>
+  <div class="rule">◆</div>
+  <form class="search" id="form">
+    <label class="field"><input id="q" placeholder="اكتب سؤالك الشرعي" autocomplete="off" aria-label="السؤال" value="${esc(state.query)}">
+      <button type="submit" aria-label="بحث">${I.search}</button></label>
+    <button type="button" class="mic" id="mic" aria-label="اسأل بالصوت">${I.mic}</button>
+  </form>
+  <p class="hint">اكتب سؤالك بكلمات المسألة، أو رقمها مباشرة مثل: مسألة ١٢٣</p>
+  <p class="label">✦ المرجع ✦</p>
+  <div class="seg" role="group" aria-label="اختر المرجع">
+    ${Object.entries(MARAJI).map(([k,v]) => `<button type="button" data-marja="${k}" aria-pressed="${state.marja===k}">${v.short}</button>`).join("")}
+  </div>
+  ${state.recent.length ? `<div class="recent"><h3>أسئلتك السابقة</h3>${state.recent.map(r => `<button class="chip" data-recent="${esc(r)}">${esc(r)}</button>`).join("")}</div>` : ""}
+  ${API_BASE ? "" : LOCAL.ready
+    ? `<p class="demo">${LOCAL.items.filter(m => m.m === state.marja).length.toLocaleString("ar")} مسألة على رأي ${esc(MARAJI[state.marja].short)}، تعمل بدون إنترنت.</p>`
+    : LOCAL.failed ? `<p class="demo">وضع العرض: تعذّر تحميل المسائل.</p>
+  <div class="demo-states"><button data-demo="direct">جواب مباشر</button><button data-demo="related">لا يوجد نص مباشر</button><button data-demo="clar">سؤال توضيحي</button></div>`
+    : `<p class="demo">جارٍ تحميل المسائل…</p>`}`;
+}
+
+function masalaBlock(m){
+  const q = m.question ? `<span class="qq">س: ${esc(m.question)}</span>` : "";
+  return `<p class="matn">${q}${esc(m.text)}</p><div class="cite">${I.book}<span>${esc(m.citation)}</span></div>`;
+}
+
+function answerView(){
+  const a = state.answer;
+  let body = "";
+  if (a.kind === "direct"){
+    body = `<div class="card"><svg class="seal"><use href="#seal"/></svg><h2>نص المسألة</h2>${masalaBlock(a.primary)}${a.primary.source_url ? `<div class="row-act" style="justify-content:center"><a href="${esc(a.primary.source_url)}" target="_blank" rel="noopener">${I.book} افتح المسألة في الموقع الرسمي</a></div>` : ""}</div>
+    ${a.summary ? `<details class="explain"><summary><span class="pill">توضيح</span><small>توضيح آلي لتسهيل الفهم، وليس بديلاً عن النص المعتمد.</small></summary><p>${esc(a.summary)}</p></details>` : ""}
+    <div class="actions"><button class="btn" data-act="scholar">${I.person} اسأل عالماً</button><a class="btn" href="${esc(a.share_url)}" target="_blank" rel="noopener">${I.wa} مشاركة واتساب</a></div>`;
+  } else if (a.kind === "search" || a.kind === "bynumber"){
+    body = `<div class="banner">${a.kind === "bynumber"
+        ? "<b>مسائل بهذا الرقم في كتب المرجع.</b> اختر الكتاب الذي تقصده."
+        : "<b>أقرب المسائل لسؤالك.</b><br>البحث نصي ولا يستنبط حكماً. اقرأ النص بعناية؛ إن لم تجد مسألتك فاسأل عالماً."}</div>
+    ${(a.related||[]).map(m => `<div class="rel">${masalaBlock(m)}
+      <div class="row-act"><a href="${esc(shareUrl(m))}" target="_blank" rel="noopener">${I.wa} مشاركة</a>
+      ${m.source_url ? `<a href="${esc(m.source_url)}" target="_blank" rel="noopener">${I.book} المصدر</a>` : ""}</div></div>`).join("")}
+    <div class="actions" style="grid-template-columns:1fr"><button class="btn" data-act="scholar">${I.person} لم أجد مسألتي — اسأل عالماً</button></div>`;
+  } else if (a.kind === "related" || a.kind === "none"){
+    body = `<div class="banner"><b>لا يوجد نص مباشر لهذا السؤال.</b><br>${(a.related||[]).length ? "التطبيق لا يستنبط حكماً من عنده. هذه أقرب المسائل للاستئناس، والأسلم أن تسأل عالماً." : "لم نجد مسألة بهذه الكلمات في كتب المرجع. جرّب كلمات أخرى، أو اسأل عالماً."}</div>
+    <div class="actions" style="grid-template-columns:1fr"><button class="btn" data-act="scholar">${I.person} اسأل عالماً</button></div>
+    ${(a.related||[]).map(m => `<div class="rel">${masalaBlock(m)}</div>`).join("")}`;
+  } else if (a.kind === "needs_clarification"){
+    body = `<div class="banner clar"><b>نحتاج تفصيلاً إضافياً</b><br>${esc(a.clarifying_question)}
+      <textarea id="more" placeholder="اكتب التفصيل هنا"></textarea>
+      <div class="actions" style="grid-template-columns:1fr"><button class="btn" data-act="more">أكمل السؤال</button></div></div>`;
+  }
+  return corners + `
+  <div class="top"><button class="icon-btn" data-act="home" aria-label="رجوع">${I.back}</button><span class="mini">المسائل</span><span style="width:44px"></span></div>
+  <div class="rule">◆</div>
+  <p class="q">${esc(a.query)}</p>
+  <p class="who">على رأي ${esc(a.marja_name)}</p>
+  ${body}
+  <p class="notice">${esc(a.notice)}</p>`;
+}
+
+function render(){
+  $app.innerHTML = state.view === "home" ? home() : state.view === "loading" ? corners + '<p class="loading">جارٍ البحث في المسائل…</p>' : answerView();
+}
+
+/* ===== الأحداث ===== */
+async function submit(query, kind){
+  query = query.trim();
+  if (!query) return;
+  state.query = query;
+  state.recent = [query, ...state.recent.filter(r => r !== query)].slice(0, 5);
+  store.set("recent", state.recent);
+  state.view = "loading"; render();
+  try{ state.answer = await ask(query, kind); state.view = "answer"; }
+  catch{ state.view = "home"; toast("تعذّر الاتصال بالسيرفر"); }
+  render(); window.scrollTo(0, 0);
+}
+
+function openScholars(){
+  const a = state.answer;
+  const list = (a.scholars||[]).map(s => `<button class="sch" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line)" data-sch="${esc(s.id)}"><span>${esc(s.name)}</span><span>واتساب</span></button>`).join("");
+  document.getElementById("sheet").innerHTML = `<h3 id="sheetTitle">اسأل عالماً</h3>
+    <p class="notice" style="text-align:start;margin-top:0">يُرسل سؤالك جاهزاً عبر واتساب مع المسائل القريبة.</p>
+    ${list || '<p class="notice">لم تُضف أسماء علماء بعد.</p>'}
+    <a class="sch" href="${esc(a.office.url)}" target="_blank" rel="noopener"><span>${esc(a.office.name)} — الموقع الرسمي</span><span>فتح</span></a>
+    <button class="btn ghost" style="width:100%;margin-top:16px" data-act="close">إغلاق</button>`;
+  document.getElementById("sheetBg").classList.add("open");
+}
+
+let tt;
+function toast(msg){ const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2600); }
+
+async function startVoice(btn){
+  // داخل تطبيق الموبايل: إضافة التعرّف على الكلام الأصلية للجهاز
+  const NSR = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SpeechRecognition;
+  if (NSR){
+    try{
+      const perm = await NSR.requestPermissions();
+      if (perm.speechRecognition !== "granted"){ toast("لم يُسمح باستخدام الميكروفون"); return; }
+      btn.classList.add("on");
+      const r = await NSR.start({language: "ar-LB", maxResults: 1, partialResults: false, popup: false});
+      const text = r && r.matches && r.matches[0];
+      if (text){ document.getElementById("q").value = text; toast("راجع النص ثم اضغط بحث"); }
+    }catch{ toast("تعذّر التعرّف على الصوت"); }
+    finally{ btn.classList.remove("on"); }
+    return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR){ toast("الإدخال الصوتي غير متاح هنا، وسيعمل في تطبيق الهاتف"); return; }
+  const rec = new SR(); rec.lang = "ar"; rec.interimResults = true;
+  btn.classList.add("on");
+  rec.onresult = e => { document.getElementById("q").value = Array.from(e.results).map(r => r[0].transcript).join(""); };
+  rec.onerror = () => toast("لم يُسمح باستخدام الميكروفون");
+  rec.onend = () => { btn.classList.remove("on"); toast("راجع النص ثم اضغط بحث"); };
+  try{ rec.start(); }catch{ btn.classList.remove("on"); }
+}
+
+document.addEventListener("submit", e => { if (e.target.id === "form"){ e.preventDefault(); submit(document.getElementById("q").value); } });
+document.addEventListener("click", async e => {
+  const t = e.target.closest("button,[data-act]"); if (!t) return;
+  if (t.dataset.marja){ state.marja = t.dataset.marja; store.set("marja", state.marja); render(); }
+  else if (t.id === "mic") startVoice(t);
+  else if (t.dataset.recent) submit(t.dataset.recent);
+  else if (t.dataset.demo) submit(document.getElementById("q").value || "ما حكم مسألة مثال؟", t.dataset.demo);
+  else if (t.dataset.act === "home"){ state.view = "home"; render(); }
+  else if (t.dataset.act === "scholar") openScholars();
+  else if (t.dataset.act === "close") document.getElementById("sheetBg").classList.remove("open");
+  else if (t.dataset.act === "more"){ const more = document.getElementById("more").value; submit(state.query + " " + more); }
+  else if (t.dataset.sch){ try{ const url = await scholarLink(t.dataset.sch); location.href = url; }catch{ toast("تعذّر تجهيز الرسالة"); } }
+});
+document.getElementById("sheetBg").addEventListener("click", e => { if (e.target.id === "sheetBg") e.target.classList.remove("open"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("sheetBg").classList.remove("open"); });
+
+render();
+if (!API_BASE) loadLocal();
+
+async function checkUpdates(){
+  if (!IS_APP || !UPDATE_BASE || UPDATE_BASE === "/") return;
+  const get = (f) => fetch(UPDATE_BASE + f + "?t=" + Date.now(), {cache: "no-store"});
+  try{
+    const ver = await (await get("version.json")).json();
+    const haveData = Math.max(DATA_VER, +localStorage.getItem("alm_data_ver") || 0);
+    if (+ver.data > haveData){
+      const res = await get("masail.json"); const txt = await res.text(); const d = JSON.parse(txt);
+      if (d && d.items && d.items.length > 1000){
+        await (await caches.open("almasail")).put("masail.json", new Response(txt, {headers: {"content-type": "application/json"}}));
+        localStorage.setItem("alm_data_ver", String(ver.data));
+        LOCAL.books = d.books; LOCAL.items = d.items; LOCAL.idx = {}; LOCAL.ready = true;
+        if (state.view === "home") render();
+        toast("تحدّثت المسائل إلى آخر نسخة");
+      }
+    }
+    const haveApp = Math.max(APP_VER, +localStorage.getItem("alm_app_ver") || 0);
+    if (+ver.app > haveApp){
+      const html = await (await get("index.html")).text();
+      if (html.includes("ALMASAIL_APP") && html.includes("</html>")){
+        localStorage.setItem("alm_app_html", html); localStorage.setItem("alm_app_ver", String(ver.app));
+        toast("تحديث جديد جاهز، يُطبَّق عند فتح التطبيق مرة ثانية");
+      }
+    }
+  }catch{ /* بدون إنترنت أو خطأ: نكمل بالنسخة الحالية */ }
+}
+setTimeout(checkUpdates, 1500);
+
+/* الواجهة الافتتاحية: تظهر ثانيتين عند الفتح، وتُتخطّى باللمس */
+const sp = document.getElementById("splash");
+const hideSplash = () => { sp.classList.add("hide"); setTimeout(() => sp.remove(), 600); };
+let seen = false; try{ seen = sessionStorage.getItem("splash") === "1"; sessionStorage.setItem("splash", "1"); }catch{}
+if (seen) sp.remove(); else { sp.addEventListener("click", hideSplash); setTimeout(hideSplash, 2200); }
+}
+</script>
+</body>
+</html>
