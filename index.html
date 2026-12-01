@@ -155,7 +155,7 @@ header{text-align:center;padding:28px 0 8px}
 /* ===== الإعداد ===== */
 // رابط السيرفر يُضبط في config.js (window.FIQH_CONFIG.apiBase). إذا فارغ يعمل وضع العرض
 /* ===== التحديث بدون إعادة تثبيت (داخل تطبيق الموبايل) ===== ALMASAIL_APP */
-const APP_VER = 202612012100, DATA_VER = 202612012032;
+const APP_VER = 202612012111, DATA_VER = 202612012032;
 const UPDATE_BASE = ((window.FIQH_CONFIG && window.FIQH_CONFIG.updateBase) || "").replace(/\/?$/, "/");
 const IS_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 if (!IS_APP && "serviceWorker" in navigator && location.protocol === "https:") { try { navigator.serviceWorker.register("sw.js"); } catch(e){} }
@@ -357,7 +357,26 @@ function localAnswer(query, marja){
     if (hits.length) return {...base, kind: "bynumber", related: hits};
   }
   const res = search(query, marja, 6).map(toMasala);
+  base.office = officeFor(query, marja, res);
   return {...base, kind: res.length ? "search" : "none", related: res};
+}
+// رابط الموقع الرسمي: يفتح مباشرة على باب الأحكام الأقرب لسؤال المستخدم، لا على الصفحة الرئيسية
+function officeFor(query, marja, res){
+  const name = "مكتب " + MARAJI[marja].short;
+  const sec = c => String(c || "").split("»").pop().trim();
+  if (res.length && res[0].source_url) return {name, section: sec(res[0].chapter), url: res[0].source_url};
+  const q = new Set(toks(query).flatMap(w => [w, ...(COLLOQ.get(w) || [])]));
+  let best = null, bs = 0;
+  const seen = new Set();
+  for (const m of LOCAL.items){
+    if (m.m !== marja || !m.u || seen.has(m.u + m.c)) continue; seen.add(m.u + m.c);
+    const ct = toks(m.c); let sc = 0;
+    for (const w of ct) if (q.has(w)) sc += 2; else for (const x of q) if (x.length >= 3 && (w.includes(x) || x.includes(w))) { sc += 1; break; }
+    if (sc > bs){ bs = sc; best = m; }
+  }
+  if (best) return {name, section: sec(best.c), url: best.u};
+  const first = LOCAL.items.find(m => m.m === marja && m.u && /leader\.ir|qa/.test(m.u));
+  return {name, section: marja === "sistani" ? "الاستفتاءات" : "أجوبة الاستفتاءات", url: marja === "sistani" ? "https://www.sistani.org/arabic/qa/" : (first ? first.u : "https://www.leader.ir/ar")};
 }
 const SCHOLARS = []; // أضيفوا العلماء هنا: {id:"s1", name:"...", phone:"+961..."}
 function shareUrl(m){
@@ -486,7 +505,7 @@ function openScholars(){
   document.getElementById("sheet").innerHTML = `<h3 id="sheetTitle">اسأل عالماً</h3>
     <p class="notice" style="text-align:start;margin-top:0">يُرسل سؤالك جاهزاً عبر واتساب مع المسائل القريبة.</p>
     ${list || '<p class="notice">لم تُضف أسماء علماء بعد.</p>'}
-    <a class="sch" href="${esc(a.office.url)}" target="_blank" rel="noopener"><span>${esc(a.office.name)} — الموقع الرسمي</span><span>فتح</span></a>
+    <a class="sch" href="${esc(a.office.url)}" target="_blank" rel="noopener"><span>${esc(a.office.name)} — ${a.office.section ? "باب: " + esc(a.office.section) : "الموقع الرسمي"}</span><span>فتح</span></a>
     <button class="btn ghost" style="width:100%;margin-top:16px" data-act="close">إغلاق</button>`;
   document.getElementById("sheetBg").classList.add("open");
 }
