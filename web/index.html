@@ -67,6 +67,8 @@ header{text-align:center;padding:28px 0 8px}
 .recrow{display:flex;align-items:center;border-bottom:1px solid var(--line)}
 .recrow .chip{border-bottom:0;flex:1}
 .recrow .del{color:var(--muted);font-size:17px;width:44px}
+.copyrow{display:flex;justify-content:flex-end;margin:0 0 6px}
+.copybtn{border:1.2px solid var(--copper);background:transparent;color:var(--copper);border-radius:999px;padding:5px 14px;min-height:36px;font:500 14px "IBM Plex Sans Arabic",sans-serif}
 .chip{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px;min-height:44px}
 .q{font-size:clamp(20px,5.5vw,24px);font-weight:700;text-align:center;line-height:1.5;margin:6px 0 0;text-wrap:balance}
 .who{text-align:center;color:var(--copper);font-size:14px;margin-top:6px}
@@ -155,7 +157,7 @@ header{text-align:center;padding:28px 0 8px}
 /* ===== الإعداد ===== */
 // رابط السيرفر يُضبط في config.js (window.FIQH_CONFIG.apiBase). إذا فارغ يعمل وضع العرض
 /* ===== التحديث بدون إعادة تثبيت (داخل تطبيق الموبايل) ===== ALMASAIL_APP */
-const APP_VER = 202612012111, DATA_VER = 202612012032;
+const APP_VER = 202612012113, DATA_VER = 202612012032;
 const UPDATE_BASE = ((window.FIQH_CONFIG && window.FIQH_CONFIG.updateBase) || "").replace(/\/?$/, "/");
 const IS_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 if (!IS_APP && "serviceWorker" in navigator && location.protocol === "https:") { try { navigator.serviceWorker.register("sw.js"); } catch(e){} }
@@ -444,9 +446,18 @@ function home(){
     : `<p class="demo">جارٍ تحميل المسائل…</p>`}`;
 }
 
+const SHOWN = {};
+function copyText(m){ return (m.question ? "س: " + m.question + "\nج: " : "") + m.text + "\n\n📖 " + m.citation + (m.source_url ? "\n" + m.source_url : ""); }
+async function copyMasala(id){
+  const m = SHOWN[id]; if (!m) return; const txt = copyText(m);
+  try { await navigator.clipboard.writeText(txt); }
+  catch { const ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch {} ta.remove(); }
+  toast(m.question ? "تم نسخ السؤال والجواب" : "تم نسخ المسألة");
+}
 function masalaBlock(m){
   const q = m.question ? `<span class="qq">س: ${esc(m.question)}</span>` : "";
-  return `<p class="matn">${q}${esc(m.text)}</p><div class="cite">${I.book}<span>${esc(m.citation)}</span></div>`;
+  SHOWN[m.id] = m;
+  return `<div class="copyrow"><button class="copybtn" data-copy="${esc(m.id)}">⧉ ${m.question ? "نسخ السؤال والجواب" : "نسخ المسألة"}</button></div><p class="matn">${q}${esc(m.text)}</p><div class="cite">${I.book}<span>${esc(m.citation)}</span></div>`;
 }
 
 function answerView(){
@@ -543,6 +554,7 @@ document.addEventListener("click", async e => {
   const t = e.target.closest("button,[data-act]"); if (!t) return;
   if (t.dataset.marja){ state.marja = t.dataset.marja; store.set("marja", state.marja); render(); }
   else if (t.id === "mic") startVoice(t);
+  else if (t.dataset.copy) copyMasala(t.dataset.copy);
   else if (t.dataset.delrecent !== undefined){ state.recent = state.recent.filter(r => r !== t.dataset.delrecent); store.set("recent", state.recent); render(); }
   else if (t.dataset.act === "clearrecent"){ state.recent = []; store.set("recent", []); render(); }
   else if (t.dataset.act === "clearq"){ state.query = ""; const q = document.getElementById("q"); if (q){ q.value = ""; q.focus(); } }
