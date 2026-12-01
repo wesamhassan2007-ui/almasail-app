@@ -157,7 +157,7 @@ header{text-align:center;padding:28px 0 8px}
 /* ===== الإعداد ===== */
 // رابط السيرفر يُضبط في config.js (window.FIQH_CONFIG.apiBase). إذا فارغ يعمل وضع العرض
 /* ===== التحديث بدون إعادة تثبيت (داخل تطبيق الموبايل) ===== ALMASAIL_APP */
-const APP_VER = 202612012113, DATA_VER = 202612012032;
+const APP_VER = 202612012115, DATA_VER = 202612012115;
 const UPDATE_BASE = ((window.FIQH_CONFIG && window.FIQH_CONFIG.updateBase) || "").replace(/\/?$/, "/");
 const IS_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 if (!IS_APP && "serviceWorker" in navigator && location.protocol === "https:") { try { navigator.serviceWorker.register("sw.js"); } catch(e){} }
